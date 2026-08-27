@@ -1,0 +1,9 @@
+{
+  "project_intro": "基于 Go 实现的天文瞬变检测 Web 项目，一款后端服务，完成 FITS 图像校准、差分检测和候选源输出。",
+  "mode": "service",
+  "start": "go run ./cmd/server -config configs/local.yaml",
+  "workdir": ".",
+  "ready_url": "http://127.0.0.1:18337/healthz",
+  "ready_status": [200],
+  "startup_timeout": 20
+}

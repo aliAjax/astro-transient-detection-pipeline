@@ -1,0 +1,13 @@
+syntax = "proto3";
+package fits.pipeline.v1;
+option go_package = "github.com/enterprise-labs/fits-transient-pipeline/api/pipelinev1";
+service Pipeline { rpc Import(stream ExposureChunk) returns (Exposure); rpc Process(ProcessRequest) returns (ProcessResult); rpc ListCandidates(CandidateRequest) returns (CandidateList); rpc WatchJobs(JobWatchRequest) returns (stream JobEvent); }
+message ExposureChunk { string exposure_id = 1; bytes data = 2; }
+message Exposure { string id = 1; string sha256 = 2; int64 size = 3; string dataset_version = 4; }
+message ProcessRequest { string exposure_id = 1; string reference_id = 2; }
+message ProcessResult { int32 sources = 1; int32 candidates = 2; repeated string evidence = 3; }
+message CandidateRequest { string exposure_id = 1; }
+message Candidate { string id = 1; double x = 2; double y = 3; double ra = 4; double dec = 5; double delta_flux = 6; double snr = 7; repeated string quality = 8; }
+message CandidateList { repeated Candidate candidates = 1; }
+message JobWatchRequest { string cursor = 1; }
+message JobEvent { string id = 1; string status = 2; string checkpoint = 3; }
