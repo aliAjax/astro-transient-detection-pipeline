@@ -1,0 +1,6 @@
+/bin/
+/data/
+/run/
+*.fits
+*.log
+.DS_Store
