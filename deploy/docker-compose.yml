@@ -1,0 +1,10 @@
+services:
+  pipeline:
+    build: ..
+    ports: ["18337:18337"]
+    volumes: ["pipeline-data:/app/data"]
+  postgres:
+    image: postgres:16-alpine
+    environment: {POSTGRES_DB: fits, POSTGRES_USER: fits, POSTGRES_PASSWORD: fits}
+    volumes: ["../migrations:/docker-entrypoint-initdb.d:ro"]
+volumes: {pipeline-data: {}}

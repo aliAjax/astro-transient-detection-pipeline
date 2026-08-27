@@ -1,0 +1,17 @@
+openapi: 3.0.3
+info: {title: FITS Transient Pipeline, version: 1.0.0}
+servers: [{url: http://127.0.0.1:18337}]
+security: [{bearerAuth: []}]
+paths:
+  /healthz: {get: {security: [], responses: {'200': {description: healthy}}}}
+  /readyz: {get: {security: [], responses: {'200': {description: ready}}}}
+  /metrics: {get: {security: [], responses: {'200': {description: Prometheus metrics}}}}
+  /v1/exposures:
+    get: {responses: {'200': {description: imported exposures}}}
+    post: {parameters: [{name: id, in: query, required: true, schema: {type: string}}], requestBody: {required: true, content: {application/fits: {schema: {type: string, format: binary}}}}, responses: {'201': {description: parsed exposure}, '422': {description: invalid FITS}}}
+  /v1/process: {post: {responses: {'200': {description: completed pipeline}, '422': {description: processing failure}}}}
+  /v1/candidates: {get: {parameters: [{name: exposure_id, in: query, required: true, schema: {type: string}}], responses: {'200': {description: candidates}}}}
+  /v1/catalog: {post: {responses: {'201': {description: version published}}}}
+  /v1/jobs: {get: {responses: {'200': {description: jobs}}}, post: {responses: {'201': {description: queued}}}, delete: {responses: {'200': {description: cancelled}}}}
+  /v1/jobs/run: {post: {responses: {'200': {description: leased and processed}}}}
+components: {securitySchemes: {bearerAuth: {type: http, scheme: bearer}}}
