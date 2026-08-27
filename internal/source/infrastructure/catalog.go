@@ -22,7 +22,7 @@ func (r *Repository) Save(ctx context.Context, exposure string, sources []sd.Sou
 	}
 	r.mu.Lock()
 	defer r.mu.Unlock()
-	r.items[exposure] = append([]sd.Source(nil), sources...)
+	r.items[exposure] = cloneSources(sources)
 	return nil
 }
 func (r *Repository) Get(ctx context.Context, exposure string) ([]sd.Source, error) {
@@ -35,5 +35,16 @@ func (r *Repository) Get(ctx context.Context, exposure string) ([]sd.Source, err
 	if !ok {
 		return nil, fmt.Errorf("sources for %s not found", exposure)
 	}
-	return append([]sd.Source(nil), sources...), nil
+	return cloneSources(sources), nil
+}
+
+func cloneSources(sources []sd.Source) []sd.Source {
+	if sources == nil {
+		return nil
+	}
+	out := make([]sd.Source, len(sources))
+	for i := range sources {
+		out[i] = sources[i].Clone()
+	}
+	return out
 }

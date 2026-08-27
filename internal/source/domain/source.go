@@ -35,4 +35,10 @@ func (c DetectionConfig) Normalize() DetectionConfig {
 	return c
 }
 
-func (s Source) Clone() Source { return s }
+func (s Source) Clone() Source {
+	out := s
+	if s.Flags != nil {
+		out.Flags = append([]string(nil), s.Flags...)
+	}
+	return out
+}
